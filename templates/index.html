@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detector</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>📰 Fake News Detector</h1>
+    <p>Enter at least <b>30 words</b> to check news</p>
+
+    <form method="POST">
+        <textarea name="news" id="newsInput" placeholder="Paste news here..." required></textarea>
+        <p id="wordCount">Words: 0</p>
+
+        <button type="submit">Check News</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if prediction %}
+        <h2 class="result">{{ prediction }}</h2>
+    {% endif %}
+</div>
+
+<script>
+let textarea = document.getElementById("newsInput");
+let counter = document.getElementById("wordCount");
+
+textarea.addEventListener("input", function () {
+    let words = textarea.value.trim().split(/\s+/).filter(word => word.length > 0);
+    counter.innerText = "Words: " + words.length;
+});
+</script>
+
+</body>
+</html>
