@@ -71,7 +71,7 @@ The dataset contains labeled news articles classified as Fake and Real, which ar
 
 ⚙️ Installation & Setup
 Step 1 — Clone the Repository
-git clone https://github.com/YOUR_USERNAME/fake-news-detection.git
+git clone https://github.com/itsvidyasri-web/fake-news-detection.git
 cd fake-news-detection
 
 Step 2 — Install Required Libraries
